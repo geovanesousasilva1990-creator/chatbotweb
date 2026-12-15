@@ -151,6 +151,20 @@ class TestBibliasBooks(unittest.TestCase):
         finally:
             app_module.responder_com_ia = original
 
+    def test_chat_destaca_versiculo_em_resposta_estruturada(self):
+        import app as app_module
+
+        resposta = app_module.app.test_client().post(
+            "/chat",
+            json={"mensagem": "João 3:16"},
+        )
+        self.assertEqual(resposta.status_code, 200)
+        self.assertEqual(
+            resposta.json["destaque"]["referencia"],
+            "João 3:16",
+        )
+        self.assertIn("Porque Deus amou o mundo", resposta.json["destaque"]["texto"])
+
     def test_reconhece_termo_biblico_isolado(self):
         from ia_gemini import pergunta_no_escopo, resposta_termo_biblico
 

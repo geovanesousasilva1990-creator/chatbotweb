@@ -1,4 +1,5 @@
 import os
+import re
 import unicodedata
 
 from flask import Flask, render_template, request, jsonify, send_from_directory
@@ -30,6 +31,24 @@ def _resposta_livro_biblia(mensagem):
             return RESPOSTAS_ML.get(slug)
 
     return None
+
+
+def _extrair_destaque_versiculo(resposta):
+    padrao = re.search(
+        r"(?:Versículo do dia:|Versículo para começar:)?\s*"
+        r"\*\*(?P<referencia>.+?\s+\d+:\d+(?:-\d+)?)\*\*"
+        r"\s*[—-]\s*(?P<texto>.+)",
+        resposta,
+        re.DOTALL,
+    )
+    if not padrao:
+        return None
+
+    return {
+        "referencia": padrao.group("referencia").strip(),
+        "texto": padrao.group("texto").strip(),
+    }
+
 
 @app.route("/")
 def home():
@@ -102,7 +121,10 @@ def chat():
             resposta = resposta_local
 
     registrar_resposta(mensagem, resposta, categoria="biblia", fonte="chatbot")
-    return jsonify({"resposta": resposta})
+    return jsonify({
+        "resposta": resposta,
+        "destaque": _extrair_destaque_versiculo(resposta),
+    })
 
 
 @app.route("/feedback", methods=["POST"])

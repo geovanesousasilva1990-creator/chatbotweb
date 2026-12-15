@@ -202,6 +202,28 @@ h1 {
     border-bottom-left-radius: 6px;
 }
 
+.texto-com-versiculo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(216, 184, 121, 0.22), rgba(32, 36, 33, 0.98));
+    border-left: 4px solid var(--champagne);
+}
+
+.referencia-biblica {
+    color: var(--champagne-clara);
+    font-size: 15px;
+    letter-spacing: 0.02em;
+}
+
+.texto-versiculo {
+    color: #fffaf0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.62;
+}
+
 .feedback, .ouvir {
     align-self: flex-end;
     margin: 0 0 2px 8px;

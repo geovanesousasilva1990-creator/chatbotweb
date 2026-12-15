@@ -44,7 +44,7 @@ function enviar() {
     })
     .then(data => {
         removerDigitando();
-        adicionarMensagem(data.resposta, "bot", mensagem);
+        adicionarMensagem(data.resposta, "bot", mensagem, data.destaque);
     })
     .catch(error => {
         removerDigitando();
@@ -182,7 +182,7 @@ function removerDigitando() {
     if (indicador) indicador.remove();
 }
 
-function adicionarMensagem(texto, tipo, pergunta = "") {
+function adicionarMensagem(texto, tipo, pergunta = "", destaque = null) {
     const conversa = document.getElementById("conversa");
     
     const div = document.createElement("div");
@@ -190,7 +190,20 @@ function adicionarMensagem(texto, tipo, pergunta = "") {
     
     const span = document.createElement("span");
     span.className = "texto";
-    span.textContent = texto;
+    if (destaque && destaque.referencia && destaque.texto) {
+        const titulo = document.createElement("strong");
+        titulo.className = "referencia-biblica";
+        titulo.textContent = destaque.referencia;
+
+        const versiculo = document.createElement("span");
+        versiculo.className = "texto-versiculo";
+        versiculo.textContent = `“${destaque.texto}”`;
+
+        span.classList.add("texto-com-versiculo");
+        span.append(titulo, versiculo);
+    } else {
+        span.textContent = texto;
+    }
     
     div.appendChild(span);
 
