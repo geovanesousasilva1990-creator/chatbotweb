@@ -84,21 +84,22 @@ def chat():
     # Consultar a Bíblia completa antes de usar IA ou serviços externos
     resultado_versiculo = buscar_versiculo(mensagem)
 
-    resposta_ia = responder_com_ia(mensagem)
-    resposta_local = responder(mensagem)
-
     if resultado_versiculo:
         resposta = resultado_versiculo
-    elif estudo_apocalipse:
-        resposta = estudo_apocalipse
-    elif resposta_livro:
-        resposta = resposta_livro
-    elif resposta_ia:
-        resposta = resposta_ia
-    elif resposta_local != RESPOSTA_PADRAO:
-        resposta = resposta_local
     else:
-        resposta = resposta_local
+        resposta_ia = responder_com_ia(mensagem)
+        resposta_local = responder(mensagem)
+
+        if estudo_apocalipse:
+            resposta = estudo_apocalipse
+        elif resposta_livro:
+            resposta = resposta_livro
+        elif resposta_ia:
+            resposta = resposta_ia
+        elif resposta_local != RESPOSTA_PADRAO:
+            resposta = resposta_local
+        else:
+            resposta = resposta_local
 
     registrar_resposta(mensagem, resposta, categoria="biblia", fonte="chatbot")
     return jsonify({"resposta": resposta})
