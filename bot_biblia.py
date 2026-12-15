@@ -1,15 +1,65 @@
 import re
+import unicodedata
 
 from database import (
     buscar_capitulo_local,
     buscar_intervalo_local,
     buscar_palavra_local,
+    buscar_versiculo_aleatorio_local,
     buscar_versiculo_local,
+    listar_livros_local,
 )
+
+
+def _normalizar_texto(texto):
+    texto_normalizado = unicodedata.normalize("NFD", texto.lower())
+    return "".join(
+        caractere
+        for caractere in texto_normalizado
+        if unicodedata.category(caractere) != "Mn"
+    )
 
 
 def responder_mensagem(mensagem):
     mensagem = mensagem.strip()
+    mensagem_normalizada = _normalizar_texto(mensagem)
+
+    solicita_lista_livros = (
+        ("lista" in mensagem_normalizada or "liste" in mensagem_normalizada or "listar" in mensagem_normalizada)
+        and "livros" in mensagem_normalizada
+        and "biblia" in mensagem_normalizada
+    )
+    pergunta_sobre_livros = (
+        "quais" in mensagem_normalizada
+        and "livros" in mensagem_normalizada
+        and "biblia" in mensagem_normalizada
+    )
+    if solicita_lista_livros or pergunta_sobre_livros:
+        livros = listar_livros_local()
+        if not livros:
+            return "A Bíblia completa ainda não está disponível."
+        return (
+            f"Os {len(livros)} livros da Bíblia são:\n"
+            + "\n".join(f"- {livro}" for livro in livros)
+        )
+
+    if (
+        "sugira" in mensagem_normalizada
+        or "recomende" in mensagem_normalizada
+        or "versiculo do dia" in mensagem_normalizada
+        or "versículo do dia" in mensagem_normalizada
+    ):
+        resultado = buscar_versiculo_aleatorio_local()
+        if not resultado:
+            return "A Bíblia completa ainda não está disponível."
+        livro, capitulo, versiculo, texto = resultado
+        if "livro" in mensagem_normalizada:
+            return (
+                f"Livro sugerido: **{livro}**.\n"
+                f"Versículo para começar: **{livro} {capitulo}:{versiculo}** — {texto}"
+            )
+        return f"Versículo do dia: **{livro} {capitulo}:{versiculo}** — {texto}"
+
     if mensagem.lower().startswith("buscar:"):
         termo = mensagem.split(":", 1)[1].strip()
         if not termo:

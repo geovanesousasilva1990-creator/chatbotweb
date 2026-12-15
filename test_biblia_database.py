@@ -67,6 +67,21 @@ class TestBibliaDatabase(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "objeto"):
             database.importar_biblia(self.json_path)
 
+    def test_sugere_livro_e_lista_os_livros(self):
+        database.importar_biblia(self.json_path)
+
+        resposta_livros = responder_mensagem("liste todos os livros da Bíblia")
+        self.assertIn("2 livros", resposta_livros)
+        self.assertIn("João", resposta_livros)
+        self.assertIn("Salmos", resposta_livros)
+
+        resposta_sugestao = responder_mensagem("sugira um livro")
+        self.assertIn("Livro sugerido:", resposta_sugestao)
+        self.assertIn("Versículo para começar:", resposta_sugestao)
+
+        resposta_dia = responder_mensagem("versículo do dia")
+        self.assertIn("Versículo do dia:", resposta_dia)
+
 
 if __name__ == "__main__":
     unittest.main()

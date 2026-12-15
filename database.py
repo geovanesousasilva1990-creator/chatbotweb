@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import sqlite3
 from pathlib import Path
 
@@ -190,6 +191,45 @@ def buscar_palavra_local(termo, limite=10):
             (f"%{termo.strip()}%", limite),
         )
         return cur.fetchall()
+    finally:
+        conn.close()
+
+
+def listar_livros_local():
+    _ensure_versiculos_schema()
+    conn = _connect_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT DISTINCT livro FROM versiculos ORDER BY "
+            "CASE WHEN livro LIKE '1 %' THEN 1 "
+            "WHEN livro LIKE '2 %' THEN 2 "
+            "WHEN livro LIKE '3 %' THEN 3 ELSE 0 END, livro"
+        )
+        return [row[0] for row in cur.fetchall()]
+    finally:
+        conn.close()
+
+
+def buscar_versiculo_aleatorio_local():
+    _ensure_versiculos_schema()
+    conn = _connect_db()
+    try:
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM versiculos")
+        total = cur.fetchone()[0]
+        if not total:
+            return None
+
+        placeholder = "%s" if _db_url() else "?"
+        deslocamento = random.SystemRandom().randrange(total)
+        cur.execute(
+            "SELECT livro, capitulo, versiculo, texto FROM versiculos "
+            f"LIMIT 1 OFFSET {placeholder}",
+            (deslocamento,),
+        )
+        row = cur.fetchone()
+        return tuple(row) if row else None
     finally:
         conn.close()
 
