@@ -40,6 +40,160 @@ def _connect_db():
     return _connect_sqlite()
 
 
+def _ensure_versiculos_schema():
+    conn = _connect_db()
+    try:
+        if _db_url():
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS versiculos (
+                        id SERIAL PRIMARY KEY,
+                        livro TEXT NOT NULL,
+                        capitulo INTEGER NOT NULL,
+                        versiculo INTEGER NOT NULL,
+                        texto TEXT NOT NULL,
+                        UNIQUE (livro, capitulo, versiculo)
+                    )
+                    """
+                )
+                cur.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_versiculos_referencia "
+                    "ON versiculos (livro, capitulo, versiculo)"
+                )
+            conn.commit()
+        else:
+            cur = conn.cursor()
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS versiculos (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    livro TEXT NOT NULL,
+                    capitulo INTEGER NOT NULL,
+                    versiculo INTEGER NOT NULL,
+                    texto TEXT NOT NULL,
+                    UNIQUE (livro, capitulo, versiculo)
+                )
+                """
+            )
+            cur.execute(
+                "CREATE INDEX IF NOT EXISTS idx_versiculos_referencia "
+                "ON versiculos (livro, capitulo, versiculo)"
+            )
+            conn.commit()
+    finally:
+        conn.close()
+
+
+def importar_biblia(caminho):
+    caminho = Path(caminho)
+    with caminho.open("r", encoding="utf-8") as arquivo:
+        dados = json.load(arquivo)
+
+    if not isinstance(dados, dict):
+        raise ValueError("O arquivo JSON deve conter um objeto com os livros da Bíblia.")
+
+    registros = []
+    for livro, capitulos in dados.items():
+        if not isinstance(livro, str) or not livro.strip() or not isinstance(capitulos, dict):
+            raise ValueError("Formato inválido: cada livro deve conter um objeto de capítulos.")
+        for capitulo, versiculos in capitulos.items():
+            if not isinstance(versiculos, dict):
+                raise ValueError(f"Formato inválido: o capítulo {capitulo} de {livro} deve ser um objeto.")
+            for numero, texto in versiculos.items():
+                if not isinstance(texto, str) or not texto.strip():
+                    raise ValueError(f"Texto inválido em {livro} {capitulo}:{numero}.")
+                registros.append(
+                    (livro.strip(), int(capitulo), int(numero), texto.strip())
+                )
+
+    _ensure_versiculos_schema()
+    conn = _connect_db()
+    placeholder = "%s" if _db_url() else "?"
+    try:
+        with conn:
+            cur = conn.cursor()
+            cur.execute("DELETE FROM versiculos")
+            cur.executemany(
+                "INSERT INTO versiculos (livro, capitulo, versiculo, texto) "
+                f"VALUES ({placeholder}, {placeholder}, {placeholder}, {placeholder})",
+                registros,
+            )
+    finally:
+        conn.close()
+
+    return len(registros)
+
+
+def buscar_versiculo_local(livro, capitulo, versiculo):
+    _ensure_versiculos_schema()
+    conn = _connect_db()
+    try:
+        cur = conn.cursor()
+        placeholder = "%s" if _db_url() else "?"
+        cur.execute(
+            "SELECT texto FROM versiculos "
+            "WHERE LOWER(livro) = LOWER(%s) AND capitulo = %s AND versiculo = %s "
+            "LIMIT 1" % (placeholder, placeholder, placeholder),
+            (livro.strip(), capitulo, versiculo),
+        )
+        row = cur.fetchone()
+        return row[0] if row else None
+    finally:
+        conn.close()
+
+
+def buscar_intervalo_local(livro, capitulo, inicio, fim):
+    _ensure_versiculos_schema()
+    conn = _connect_db()
+    try:
+        cur = conn.cursor()
+        placeholder = "%s" if _db_url() else "?"
+        cur.execute(
+            "SELECT versiculo, texto FROM versiculos "
+            "WHERE LOWER(livro) = LOWER(%s) AND capitulo = %s "
+            "AND versiculo BETWEEN %s AND %s ORDER BY versiculo ASC"
+            % (placeholder, placeholder, placeholder, placeholder),
+            (livro.strip(), capitulo, inicio, fim),
+        )
+        return cur.fetchall()
+    finally:
+        conn.close()
+
+
+def buscar_capitulo_local(livro, capitulo):
+    _ensure_versiculos_schema()
+    conn = _connect_db()
+    try:
+        cur = conn.cursor()
+        placeholder = "%s" if _db_url() else "?"
+        cur.execute(
+            "SELECT versiculo, texto FROM versiculos "
+            "WHERE LOWER(livro) = LOWER(%s) AND capitulo = %s "
+            "ORDER BY versiculo ASC" % (placeholder, placeholder),
+            (livro.strip(), capitulo),
+        )
+        return cur.fetchall()
+    finally:
+        conn.close()
+
+
+def buscar_palavra_local(termo, limite=10):
+    _ensure_versiculos_schema()
+    conn = _connect_db()
+    try:
+        cur = conn.cursor()
+        placeholder = "%s" if _db_url() else "?"
+        cur.execute(
+            "SELECT livro, capitulo, versiculo, texto FROM versiculos "
+            "WHERE texto LIKE %s LIMIT %s" % (placeholder, placeholder),
+            (f"%{termo.strip()}%", limite),
+        )
+        return cur.fetchall()
+    finally:
+        conn.close()
+
+
 def _ensure_schema():
     conn = _connect_db()
     try:

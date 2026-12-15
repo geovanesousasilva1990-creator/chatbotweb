@@ -10,6 +10,7 @@ from modelo_ml import (
 )
 from ia_gemini import pergunta_no_escopo, resposta_termo_biblico, gerar_sermao, responder_com_ia
 from devocional_40_dias import dia_do_plano, plano_completo
+from bot_biblia import responder_mensagem as responder_mensagem_biblica
 
 RESPOSTA_PADRAO = "Desculpe, sou especializado em temas bíblicos. Você poderia fazer uma pergunta sobre a Bíblia, Jesus, os Apóstolos, ou algum personagem e tema das Sagradas Escrituras?"
 
@@ -342,7 +343,7 @@ def responder(pergunta):
 
 
 def buscar_versiculo(texto):
-    """Busca uma referência bíblica na Bible API."""
+    """Busca uma referência bíblica no banco local e usa a API como fallback."""
     import re
     import unicodedata
 
@@ -383,6 +384,12 @@ def buscar_versiculo(texto):
         )
 
     texto_normalizado = sem_acento(texto)
+    resposta_local = responder_mensagem_biblica(texto)
+    if not resposta_local.startswith("Envie uma referência") and not resposta_local.startswith(
+        ("Versículo não encontrado", "Versículos não encontrados", "Capítulo não encontrado", "Nenhum versículo encontrado")
+    ):
+        return resposta_local
+
     padrao = re.search(
         r"((?:[1-3]\s*)?[a-z]+(?:\s+[a-z]+)?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?",
         texto_normalizado,

@@ -2,7 +2,7 @@ services:
   - type: web
     name: arian
     runtime: python
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && python importar_biblia.py
     startCommand: gunicorn --bind 0.0.0.0:$PORT app:app --workers 2 --threads 4
     plan: free
     healthCheckPath: /health

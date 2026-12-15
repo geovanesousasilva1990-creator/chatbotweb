@@ -77,26 +77,24 @@ def chat():
     if not mensagem:
         return jsonify({"erro": "Digite uma pergunta para continuar."}), 400
 
-    # Tentar responder primeiro via IA para qualquer pergunta bíblica
-    resposta_ia = responder_com_ia(mensagem)
-
     # Tentar responder primeiro no servidor com os livros da Bíblia
     resposta_livro = _resposta_livro_biblia(mensagem)
     estudo_apocalipse = resposta_estudo_biblico(mensagem)
 
-    # Tentar buscar versículo na API (ex: "João 3:16")
+    # Consultar a Bíblia completa antes de usar IA ou serviços externos
     resultado_versiculo = buscar_versiculo(mensagem)
 
+    resposta_ia = responder_com_ia(mensagem)
     resposta_local = responder(mensagem)
 
-    if resposta_ia:
-        resposta = resposta_ia
+    if resultado_versiculo:
+        resposta = resultado_versiculo
     elif estudo_apocalipse:
         resposta = estudo_apocalipse
     elif resposta_livro:
         resposta = resposta_livro
-    elif resultado_versiculo:
-        resposta = resultado_versiculo
+    elif resposta_ia:
+        resposta = resposta_ia
     elif resposta_local != RESPOSTA_PADRAO:
         resposta = resposta_local
     else:

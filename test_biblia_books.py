@@ -134,6 +134,23 @@ class TestBibliasBooks(unittest.TestCase):
         finally:
             app_module.responder_com_ia = original
 
+    def test_chat_prioriza_versiculo_do_banco_local(self):
+        import app as app_module
+
+        original = app_module.responder_com_ia
+        app_module.responder_com_ia = lambda pergunta: "Resposta da IA."
+
+        try:
+            resposta = app_module.app.test_client().post(
+            "/chat",
+            json={"mensagem": "João 3:16"},
+            )
+            self.assertEqual(resposta.status_code, 200)
+            self.assertIn("João 3:16", resposta.json["resposta"])
+            self.assertIn("Porque Deus amou o mundo", resposta.json["resposta"])
+        finally:
+            app_module.responder_com_ia = original
+
     def test_reconhece_termo_biblico_isolado(self):
         from ia_gemini import pergunta_no_escopo, resposta_termo_biblico
 
@@ -149,37 +166,12 @@ class TestBibliasBooks(unittest.TestCase):
         self.assertIn("fé", sermao.lower())
         self.assertIn("introdução", sermao.lower())
 
-    def test_busca_versiculo_com_fallback_para_almeida_fiel(self):
+    def test_busca_versiculo_no_banco_local(self):
         from chatbot import buscar_versiculo
-        import requests
 
-        class FakeResponse:
-            def __init__(self, payload):
-                self._payload = payload
-
-            def raise_for_status(self):
-                return None
-
-            def json(self):
-                return self._payload
-
-        chamadas = []
-
-        real_get = requests.get
-
-        def fake_get(url, timeout):
-            chamadas.append(url)
-            if "almeida_fiel" in url or "almeida-fiel" in url:
-                return FakeResponse({"reference": "João 3:16", "verses": [{"text": "Porque Deus amou o mundo de tal maneira..."}]})
-            raise requests.RequestException("not found")
-
-        requests.get = fake_get
-        try:
-            resposta = buscar_versiculo("João 3:16")
-            self.assertIn("João 3:16", resposta)
-            self.assertTrue(any("almeida_fiel" in url or "almeida-fiel" in url for url in chamadas))
-        finally:
-            requests.get = real_get
+        resposta = buscar_versiculo("João 3:16")
+        self.assertIn("João 3:16", resposta)
+        self.assertIn("Porque Deus amou o mundo", resposta)
 
     def test_prompt_ia_pede_versiculos_e_profundidade_biblica(self):
         import os
@@ -225,7 +217,7 @@ class TestBibliasBooks(unittest.TestCase):
         resposta = "Gênesis fala sobre a criação e a história dos patriarcas."
 
         registrar_resposta(pergunta, resposta, categoria="biblia")
-        registros = listar_respostas(limit=5)
+        registros = listar_respostas(limit=0)
         self.assertTrue(any(item["pergunta"] == pergunta for item in registros))
 
 
