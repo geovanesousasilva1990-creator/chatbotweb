@@ -452,10 +452,12 @@ def listar_biblioteca():
         ("Bíblia Completa", BIBLIA_COMPLETA),
     ):
         for identificador, leitura in livros.items():
+            link = "/livro/365-dias-com-deus.pdf" if identificador == "365 dias com deus" else None
             itens.append({
                 "categoria": categoria,
                 "titulo": leitura.split("\n\n", 1)[0] if "\n\n" in leitura else identificador,
                 "leitura": leitura,
+                "link": link,
             })
     return itens
 

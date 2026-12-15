@@ -45,6 +45,16 @@ def service_worker():
     return send_from_directory(app.static_folder, "service-worker.js", mimetype="application/javascript")
 
 
+@app.route("/livro/365-dias-com-deus.pdf")
+def livro_365_dias_com_deus():
+    return send_from_directory(
+        app.static_folder,
+        "365-dias-com-deus.pdf",
+        mimetype="application/pdf",
+        as_attachment=False,
+    )
+
+
 @app.route("/devocionais")
 def devocionais():
     return jsonify({"devocionais": listar_biblioteca()})
