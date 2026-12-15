@@ -61,10 +61,11 @@ function abrirBiblioteca() {
     fetch("/devocionais")
         .then(response => response.json())
         .then(data => {
-            adicionarMensagem("Biblioteca de fé: escolha um livro para começar a leitura.", "bot");
+            const livrosPdf = data.devocionais.filter(item => item.link);
+            adicionarMensagem("Biblioteca de PDFs: escolha um livro para abrir.", "bot");
             const conversa = document.getElementById("conversa");
             let categoriaAtual = "";
-            data.devocionais.forEach(item => {
+            livrosPdf.forEach(item => {
                 if (item.categoria !== categoriaAtual) {
                     categoriaAtual = item.categoria;
                     const categoria = document.createElement("h3");
@@ -78,15 +79,56 @@ function abrirBiblioteca() {
                 titulo.textContent = item.titulo;
                 const ler = document.createElement("button");
                 ler.type = "button";
-                ler.textContent = "Ler";
+                ler.textContent = item.link ? "Abrir PDF" : "Ler";
                 ler.title = `Ler ${item.titulo}`;
-                ler.onclick = () => adicionarMensagem(item.leitura, "bot");
+                ler.onclick = () => {
+                    if (item.link) {
+                        window.open(item.link, "_blank", "noopener");
+                        return;
+                    }
+                    adicionarMensagem(item.leitura, "bot");
+                };
                 linha.append(titulo, ler);
                 conversa.appendChild(linha);
             });
+            if (livrosPdf.length === 0) {
+                adicionarMensagem("Nenhum livro em PDF está disponível no momento.", "bot");
+            }
             conversa.scrollTop = conversa.scrollHeight;
         })
         .catch(() => adicionarMensagem("Não consegui abrir a biblioteca agora. Tente novamente.", "bot"));
+}
+
+function abrirHinos() {
+    const conversa = document.getElementById("conversa");
+    adicionarMensagem("Harpa Cristã — sugestões de hinos:", "bot");
+
+    const hinos = [
+        { nome: "Maranata", tema: "esperança" },
+        { nome: "Jesus me Ama", tema: "amor de Deus" },
+        { nome: "Sonda-me, Senhor", tema: "oração" },
+        { nome: "Louvor ao Rei", tema: "adoração" },
+        { nome: "Já Está no Coração", tema: "fé" }
+    ];
+
+    hinos.forEach(hino => {
+        const linha = document.createElement("div");
+        linha.className = "item-biblioteca";
+
+        const titulo = document.createElement("span");
+        titulo.textContent = `${hino.nome} (${hino.tema})`;
+
+        const ler = document.createElement("button");
+        ler.type = "button";
+        ler.textContent = "Ouvir";
+        ler.title = `Abrir ${hino.nome}`;
+        ler.onclick = () => adicionarMensagem(`Harpa Cristã — ${hino.nome}\n\nTema: ${hino.tema}\n\nSugestão: use esse hino em adoração, louvor ou oração pessoal.`, "bot");
+
+        linha.append(titulo, ler);
+        conversa.appendChild(linha);
+    });
+
+    conversa.scrollTop = conversa.scrollHeight;
 }
 
 function gerarSermao() {
@@ -220,12 +262,20 @@ function vozBrasileira() {
     const vozes = window.speechSynthesis.getVoices();
 
     const vozesBrasileiras = vozes.filter(voz =>
-        voz.lang.toLowerCase().startsWith("pt-br")
+        voz.lang.toLowerCase().startsWith("pt-br") || voz.lang.toLowerCase().startsWith("pt")
     );
 
-    const vozesFemininas = vozesBrasileiras.filter(voz =>
-        /zira|samantha|sofia|sophia|julia|júlia|maria|female|feminina|mulher|vitoria|victoria|clara|fernanda|helena|alice|beatriz|marina|natalia|natália/i.test(voz.name)
-    );
+    const padroesFemininos = [
+        "zira", "samantha", "sofia", "sophia", "julia", "júlia", "maria",
+        "female", "feminina", "mulher", "victoria", "vitoria", "clara",
+        "fernanda", "helena", "alice", "beatriz", "marina", "natalia", "natália",
+        "gabriela", "ana", "patricia", "patrícia", "renata", "isabela", "camila"
+    ];
+
+    const vozesFemininas = vozesBrasileiras.filter(voz => {
+        const nome = voz.name.toLowerCase();
+        return padroesFemininos.some(padrao => nome.includes(padrao));
+    });
 
     const vozExata = vozesFemininas.find(voz => {
         const nome = voz.name.toLowerCase();
@@ -234,7 +284,8 @@ function vozBrasileira() {
             || nome.includes("sofia")
             || nome.includes("julia")
             || nome.includes("female")
-            || nome.includes("feminina");
+            || nome.includes("feminina")
+            || nome.includes("maria");
     });
 
     if (vozExata) return vozExata;
@@ -249,16 +300,26 @@ function vozBrasileira() {
         "Microsoft Júlia",
         "Júlia",
         "Microsoft Maria",
-        "Maria"
+        "Maria",
+        "Microsoft Helena",
+        "Helena",
+        "Microsoft Clara",
+        "Clara"
     ];
 
-    return vozesFemininas.find(voz => {
+    const vozPreferida = vozesFemininas.find(voz => {
         const nome = voz.name.toLowerCase();
         return preferidas.some(p => nome.includes(p.toLowerCase()));
-    })
-        || vozesFemininas[0]
-        || vozesBrasileiras[0]
-        || vozes.find(voz => voz.lang.toLowerCase().startsWith("pt"));
+    });
+
+    if (vozPreferida) return vozPreferida;
+
+    const vozGenericaFeminina = vozes.find(voz => {
+        const nome = voz.name.toLowerCase();
+        return /female|feminina|woman|mulher/i.test(nome) || /zira|samantha|sofia|julia|maria/i.test(nome);
+    });
+
+    return vozGenericaFeminina || vozesFemininas[0] || vozesBrasileiras[0] || vozes[0] || null;
 }
 
 function atualizarBotaoDeFala(botao, falando) {
@@ -279,15 +340,31 @@ function falarProximoTrecho(voz, botao) {
         return;
     }
 
-    const fala = new SpeechSynthesisUtterance(filaDeFala[indiceDaFala]);
+    const trecho = filaDeFala[indiceDaFala];
+    const fala = new SpeechSynthesisUtterance(trecho);
     fala.lang = "pt-BR";
-    fala.rate = 0.78;
-    fala.pitch = 1.2;
+    fala.rate = 0.62;
+    fala.pitch = 0.9;
     fala.volume = 1;
-    if (voz) fala.voice = voz;
+    fala.voice = voz || null;
+
+    if (trecho.length > 140) {
+        fala.rate = 0.58;
+        fala.pitch = 0.88;
+    }
+
     fala.onend = () => {
         indiceDaFala += 1;
-        falarProximoTrecho(voz, botao);
+        if (indiceDaFala < filaDeFala.length) {
+            const pausa = setTimeout(() => {
+                falarProximoTrecho(voz, botao);
+            }, 420);
+            if (botaoFalando !== botao) {
+                clearTimeout(pausa);
+            }
+            return;
+        }
+        finalizarFala();
     };
     fala.onerror = finalizarFala;
     window.speechSynthesis.speak(fala);

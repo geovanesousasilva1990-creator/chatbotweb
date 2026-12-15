@@ -1,10 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
-  <title id="title">Avatar do chatbot bíblico</title>
-  <desc id="desc">Livro aberto com uma cruz e uma bolha de conversa</desc>
-  <rect width="160" height="160" rx="32" fill="#eef2ff"/>
-  <circle cx="80" cy="72" r="48" fill="#667eea"/>
-  <path d="M43 83c12-8 25-10 37-4v39c-12-6-25-4-37 4V83Zm74 0c-12-8-25-10-37-4v39c12-6 25-4 37 4V83Z" fill="#fff"/>
-  <path d="M80 76V41m-14 17h28" stroke="#f6c453" stroke-width="8" stroke-linecap="round"/>
-  <path d="M104 112h24a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-15l-9 8v-8h-5a9 9 0 0 1-9-9v-14a9 9 0 0 1 9-9Z" fill="#764ba2"/>
-  <circle cx="109" cy="128" r="3" fill="#fff"/><circle cx="116" cy="128" r="3" fill="#fff"/><circle cx="123" cy="128" r="3" fill="#fff"/>
+  <title id="title">Avatar da assistente bíblica feminina</title>
+  <desc id="desc">Ilustração feminina com livro bíblico e cruz</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f7e7d5"/>
+      <stop offset="100%" stop-color="#d9b7a4"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="32" fill="url(#bg)"/>
+  <circle cx="80" cy="62" r="34" fill="#f4d1c0"/>
+  <path d="M55 125c5-17 22-23 25-23s20 6 25 23" fill="#7e4d3a"/>
+  <path d="M60 58c0-18 9-31 20-31s20 13 20 31v10H60V58Z" fill="#6a3d32"/>
+  <path d="M46 100c10-9 18-12 34-12s24 3 34 12v30H46v-30Z" fill="#f8f1e8"/>
+  <path d="M80 72V45m-12 17h24" stroke="#c79a61" stroke-width="6" stroke-linecap="round"/>
+  <path d="M94 81c10 0 18 8 18 18v5H60v-5c0-10 8-18 18-18h16Z" fill="#c88c6d"/>
+  <path d="M60 109h40v12c0 12-9 22-20 22s-20-10-20-22v-12Z" fill="#d7b08b"/>
+  <circle cx="100" cy="84" r="3" fill="#5b312d"/>
+  <circle cx="60" cy="84" r="3" fill="#5b312d"/>
+  <path d="M73 94c5 6 9 8 14 8s9-2 14-8" fill="none" stroke="#7a3f3a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M107 24l14 12-14 12v-24Z" fill="#b98d4d"/>
 </svg>

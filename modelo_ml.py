@@ -96,73 +96,216 @@ LIVROS_BIBLIA = [
     "3 João", "Judas", "Apocalipse"
 ]
 
+VERSICULOS_BIBLICOS = {
+    "Gênesis": "No princípio criou Deus os céus e a terra. (Gênesis 1:1)",
+    "Êxodo": "Eu sou o Senhor, teu Deus, que te tirou da terra do Egito. (Êxodo 20:2)",
+    "Levítico": "Sede santos, porque eu sou santo. (Levítico 11:44)",
+    "Números": "O Senhor teu Deus é o que passa adiante de ti como fogo consumidor. (Números 9:15)",
+    "Deuteronômio": "Amarás ao Senhor teu Deus de todo o teu coração e de toda a tua alma. (Deuteronômio 6:5)",
+    "Josué": "Não to mandei eu? Esforça-te e tem bom ânimo; não temas, nem te espantes. (Josué 1:9)",
+    "Juízes": "O Senhor é contigo, valente e guerreiro. (Juízes 6:12)",
+    "Rute": "Tua fidelidade é melhor do que as muitas ofertas. (Rute 1:16)",
+    "1 Samuel": "Não é homem que vê, mas o Senhor vê o coração. (1 Samuel 16:7)",
+    "2 Samuel": "O Senhor é o meu rochedo, a minha fortaleza e meu libertador. (2 Samuel 22:2)",
+    "1 Reis": "Se o povo se humilhar e orar, eu ouvirei do céu. (2 Crônicas 7:14)",
+    "2 Reis": "O Senhor é Deus, e não há outro além dele. (2 Reis 19:15)",
+    "1 Crônicas": "Buscai ao Senhor e à sua força; buscai a sua face continuamente. (1 Crônicas 16:11)",
+    "2 Crônicas": "Se o meu povo, que se chama pelo meu nome, se humilhar... eu ouvirei. (2 Crônicas 7:14)",
+    "Esdras": "Os dedos de Deus eram bons sobre nós. (Esdras 5:5)",
+    "Neemias": "A alegria do Senhor é a vossa força. (Neemias 8:10)",
+    "Ester": "Quem sabe se foi para tal tempo como este que você chegou ao reino. (Ester 4:14)",
+    "Jó": "O Senhor deu, e o Senhor tirou; bendito seja o nome do Senhor. (Jó 1:21)",
+    "Salmos": "O Senhor é o meu pastor; nada me faltará. (Salmo 23:1)",
+    "Provérbios": "O temor do Senhor é o princípio do conhecimento. (Provérbios 1:7)",
+    "Eclesiastes": "Tudo foi feito belamente no seu tempo. (Eclesiastes 3:11)",
+    "Cânticos": "Ama-me, como ama o teu coração. (Cânticos 8:6)",
+    "Isaías": "Eis que a virgem conceberá e dará à luz um filho. (Isaías 7:14)",
+    "Jeremias": "Eu sei os pensamentos que tenho a vosso respeito. (Jeremias 29:11)",
+    "Lamentações": "As misericórdias do Senhor são novas cada manhã. (Lamentações 3:22-23)",
+    "Ezequiel": "Eu sou o Senhor, e os ajuntarei. (Ezequiel 34:13)",
+    "Daniel": "O Senhor é o Deus de todos os tempos. (Daniel 2:20)",
+    "Oséias": "Eu te amarei com amor eterno. (Oséias 3:1)",
+    "Joel": "Derramarei do meu Espírito sobre toda a carne. (Joel 2:28)",
+    "Amós": "Buscai o bem e não o mal. (Amós 5:14)",
+    "Obadias": "O reino será do Senhor. (Obadias 1:21)",
+    "Jonas": "Clamei a ti no meu aperto, e tu me ouviste. (Jonas 2:2)",
+    "Miquéias": "Ele te mostrará o que é bom. (Miquéias 6:8)",
+    "Naum": "O Senhor é bom, refúgio no dia da angústia. (Naum 1:7)",
+    "Habacuque": "O justo viverá pela fé. (Habacuque 2:4)",
+    "Sofonias": "O Senhor se alegrará em ti com júbilo. (Sofonias 3:17)",
+    "Ageu": "O Senhor de Exércitos diz: pensai no que fazeis. (Ageu 1:5)",
+    "Zacarias": "Regozijai-vos grandemente, ó filha de Sião. (Zacarias 9:9)",
+    "Malaquias": "Lembrar-se-ão das minhas ordenanças e as guardarão. (Malaquias 4:4)",
+    "Mateus": "Buscai primeiro o reino de Deus e a sua justiça. (Mateus 6:33)",
+    "Marcos": "Foi o que lhe aconteceu porque ele creu. (Marcos 5:34)",
+    "Lucas": "Hoje nasceu-vos o Salvador, que é Cristo, o Senhor. (Lucas 2:11)",
+    "João": "No princípio era o Verbo, e o Verbo estava com Deus. (João 1:1)",
+    "Atos": "Vós sereis minhas testemunhas. (Atos 1:8)",
+    "Romanos": "Pois o salário do pecado é a morte, mas o dom de Deus é a vida eterna. (Romanos 6:23)",
+    "1 Coríntios": "Agora, pois, permanecem a fé, a esperança e o amor, estes três. (1 Coríntios 13:13)",
+    "2 Coríntios": "Minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza. (2 Coríntios 12:9)",
+    "Gálatas": "Em Cristo Jesus nem a circuncisão nem a incircuncisão valem coisa alguma, mas a fé que opera pelo amor. (Gálatas 5:6)",
+    "Efésios": "Grande é o mistério da piedade: Deus se manifestou em carne. (1 Timóteo 3:16)",
+    "Filipenses": "Tudo posso naquele que me fortalece. (Filipenses 4:13)",
+    "Colossenses": "Vivei em amor, como Cristo vos amou. (Efésios 5:2)",
+    "1 Tessalonicenses": "Ora, o próprio Deus da paz vos santifique. (1 Tessalonicenses 5:23)",
+    "2 Tessalonicenses": "O Senhor é justo e vos dará força. (2 Tessalonicenses 3:3)",
+    "1 Timóteo": "O fim do mandamento é o amor de um coração puro. (1 Timóteo 1:5)",
+    "2 Timóteo": "Não temas, porque eu sou contigo. (Isaías 41:10)",
+    "Tito": "A graça de Deus se manifestou salvando a todos os homens. (Tito 2:11)",
+    "Filemom": "O teu amor me alegrou e me confortou. (Filemom 1:7)",
+    "Hebreus": "O justo viverá pela fé. (Hebreus 10:38)",
+    "Tiago": "Toda boa dádiva e todo dom perfeito vem do alto. (Tiago 1:17)",
+    "1 Pedro": "Santificai ao Senhor Deus em vossos corações. (1 Pedro 3:15)",
+    "2 Pedro": "Crescei na graça e no conhecimento do nosso Senhor. (2 Pedro 3:18)",
+    "1 João": "Deus é amor, e quem permanece no amor permanece em Deus. (1 João 4:16)",
+    "2 João": "Tudo está bem conosco, pois andamos na verdade. (2 João 1:4)",
+    "3 João": "Estimado Gaius, peço que te vá bem em todas as coisas. (3 João 1:2)",
+    "Judas": "Guardai-vos diligentemente para que não pereçais. (Judas 1:21)",
+    "Apocalipse": "Eis que faço novas todas as coisas. (Apocalipse 21:5)"
+}
+
+INFORMACAO_LIVROS_BIBLIA = {
+    "Gênesis": {"capitulos": 50, "versiculos": 1533},
+    "Êxodo": {"capitulos": 40, "versiculos": 1213},
+    "Levítico": {"capitulos": 27, "versiculos": 859},
+    "Números": {"capitulos": 36, "versiculos": 1285},
+    "Deuteronômio": {"capitulos": 34, "versiculos": 959},
+    "Josué": {"capitulos": 24, "versiculos": 658},
+    "Juízes": {"capitulos": 21, "versiculos": 618},
+    "Rute": {"capitulos": 4, "versiculos": 85},
+    "1 Samuel": {"capitulos": 31, "versiculos": 810},
+    "2 Samuel": {"capitulos": 24, "versiculos": 695},
+    "1 Reis": {"capitulos": 22, "versiculos": 816},
+    "2 Reis": {"capitulos": 25, "versiculos": 719},
+    "1 Crônicas": {"capitulos": 29, "versiculos": 942},
+    "2 Crônicas": {"capitulos": 36, "versiculos": 822},
+    "Esdras": {"capitulos": 10, "versiculos": 280},
+    "Neemias": {"capitulos": 13, "versiculos": 406},
+    "Ester": {"capitulos": 10, "versiculos": 167},
+    "Jó": {"capitulos": 42, "versiculos": 1070},
+    "Salmos": {"capitulos": 150, "versiculos": 2461},
+    "Provérbios": {"capitulos": 31, "versiculos": 915},
+    "Eclesiastes": {"capitulos": 12, "versiculos": 222},
+    "Cânticos": {"capitulos": 8, "versiculos": 117},
+    "Isaías": {"capitulos": 66, "versiculos": 1292},
+    "Jeremias": {"capitulos": 52, "versiculos": 1361},
+    "Lamentações": {"capitulos": 5, "versiculos": 154},
+    "Ezequiel": {"capitulos": 48, "versiculos": 1273},
+    "Daniel": {"capitulos": 12, "versiculos": 357},
+    "Oséias": {"capitulos": 14, "versiculos": 197},
+    "Joel": {"capitulos": 3, "versiculos": 73},
+    "Amós": {"capitulos": 9, "versiculos": 146},
+    "Obadias": {"capitulos": 1, "versiculos": 21},
+    "Jonas": {"capitulos": 4, "versiculos": 48},
+    "Miquéias": {"capitulos": 7, "versiculos": 105},
+    "Naum": {"capitulos": 3, "versiculos": 47},
+    "Habacuque": {"capitulos": 3, "versiculos": 56},
+    "Sofonias": {"capitulos": 3, "versiculos": 53},
+    "Ageu": {"capitulos": 2, "versiculos": 38},
+    "Zacarias": {"capitulos": 14, "versiculos": 211},
+    "Malaquias": {"capitulos": 4, "versiculos": 55},
+    "Mateus": {"capitulos": 28, "versiculos": 1071},
+    "Marcos": {"capitulos": 16, "versiculos": 678},
+    "Lucas": {"capitulos": 24, "versiculos": 1151},
+    "João": {"capitulos": 21, "versiculos": 879},
+    "Atos": {"capitulos": 28, "versiculos": 1001},
+    "Romanos": {"capitulos": 16, "versiculos": 433},
+    "1 Coríntios": {"capitulos": 16, "versiculos": 437},
+    "2 Coríntios": {"capitulos": 13, "versiculos": 257},
+    "Gálatas": {"capitulos": 6, "versiculos": 149},
+    "Efésios": {"capitulos": 6, "versiculos": 155},
+    "Filipenses": {"capitulos": 4, "versiculos": 104},
+    "Colossenses": {"capitulos": 4, "versiculos": 95},
+    "1 Tessalonicenses": {"capitulos": 5, "versiculos": 89},
+    "2 Tessalonicenses": {"capitulos": 3, "versiculos": 47},
+    "1 Timóteo": {"capitulos": 6, "versiculos": 113},
+    "2 Timóteo": {"capitulos": 4, "versiculos": 83},
+    "Tito": {"capitulos": 3, "versiculos": 46},
+    "Filemom": {"capitulos": 1, "versiculos": 25},
+    "Hebreus": {"capitulos": 13, "versiculos": 303},
+    "Tiago": {"capitulos": 5, "versiculos": 108},
+    "1 Pedro": {"capitulos": 5, "versiculos": 105},
+    "2 Pedro": {"capitulos": 3, "versiculos": 61},
+    "1 João": {"capitulos": 5, "versiculos": 105},
+    "2 João": {"capitulos": 1, "versiculos": 13},
+    "3 João": {"capitulos": 1, "versiculos": 14},
+    "Judas": {"capitulos": 1, "versiculos": 25},
+    "Apocalipse": {"capitulos": 22, "versiculos": 404},
+}
+
 BIBLIA_COMPLETA = {
-    "Gênesis": "Gênesis narra a criação, a queda do homem, a promessa de Deus a Abraão e os patriarcas. É o começo da história da salvação.",
-    "Êxodo": "Êxodo relata a saída do povo de Israel do Egito, a liderança de Moisés e a entrega da Lei no Sinai.",
-    "Levítico": "Levítico descreve os rituais, os sacrifícios e a santidade exigida por Deus em seu povo.",
-    "Números": "Números conta a jornada do povo pelo deserto, suas lutas, murmurações e fidelidade de Deus.",
-    "Deuteronômio": "Deuteronômio reúne a repetição da Lei e a chamada para obedecer ao Senhor com coração fiel.",
-    "Josué": "Josué narra a conquista da Terra Prometida e a fidelidade de Deus ao cumprir suas promessas.",
-    "Juízes": "Juízes mostra o ciclo de apostasia, opressão, clamor e restauração em Israel.",
-    "Rute": "Rute apresenta fidelidade, amor e a providência de Deus no meio da provação.",
-    "1 Samuel": "1 Samuel conta a unção de Saul e Davi, além da transição do governo de Israel.",
-    "2 Samuel": "2 Samuel continua a história de Davi e destaca o reinado, os erros e a graça de Deus.",
-    "1 Reis": "1 Reis mostra a divisão do reino e a apostasia de Israel e Judá.",
-    "2 Reis": "2 Reis narra o declínio dos reinos e a soberania de Deus sobre a história.",
-    "1 Crônicas": "1 Crônicas lembra a linhagem, a adoração e o papel de Deus na história de Israel.",
-    "2 Crônicas": "2 Crônicas destaca o templo, a fidelidade de Deus e os resultados da obediência e da desobediência.",
-    "Esdras": "Esdras fala da restauração do povo e da volta à Palavra e ao culto.",
-    "Neemias": "Neemias mostra a reconstrução de Jerusalém e a perseverança em tempos difíceis.",
-    "Ester": "Ester destaca a coragem e a providência de Deus em um momento de crise.",
-    "Jó": "Jó explora a dor, o sofrimento e a soberania de Deus diante das perguntas humanas.",
-    "Salmos": "Salmos reúne oração, louvor, lamentação e esperança em linguagem poética e profunda.",
-    "Provérbios": "Provérbios transmite sabedoria prática para a vida, os relacionamentos e a fé.",
-    "Eclesiastes": "Eclesiastes reflete sobre a vida, o propósito, a vaidade e a busca de sentido.",
-    "Cânticos": "Cânticos é um poema de amor e devoção, celebrando a beleza do relacionamento.",
-    "Isaías": "Isaías anuncia juízo, restauração e a expectativa do Messias e do reino de Deus.",
-    "Jeremias": "Jeremias lamenta a infidelidade do povo e anuncia o novo coração que Deus dará.",
-    "Lamentações": "Lamentações expressa dor, luto e também a misericórdia renovada de Deus.",
-    "Ezequiel": "Ezequiel revela visões de juízo, restauração e a presença de Deus entre o povo.",
-    "Daniel": "Daniel mostra fidelidade em meio à pressão, sonhos e a soberania de Deus sobre os impérios.",
-    "Oséias": "Oséias exibe o amor fiel de Deus mesmo diante da infidelidade do povo.",
-    "Joel": "Joel fala sobre juízo, arrependimento e a promessa do derramamento do Espírito.",
-    "Amós": "Amós denuncia a injustiça e chama o povo a viver verdadeiramente com Deus.",
-    "Obadias": "Obadias anuncia a justiça de Deus sobre as nações e o juízo sobre os orgulhosos.",
-    "Jonas": "Jonas mostra a graça de Deus, o arrependimento e a misericórdia para com todos.",
-    "Miquéias": "Miquéias revela a justiça de Deus e a esperança de restauração para o povo.",
-    "Naum": "Naum fala da soberania de Deus e da derrota dos inimigos do Seu povo.",
-    "Habacuque": "Habacuque aborda a dor, a espera e a confiança na justiça de Deus.",
-    "Sofonias": "Sofonias anuncia juízo, mas também à restauração final do povo de Deus.",
-    "Ageu": "Ageu incentiva a reconstrução espiritual e a prioridade da casa do Senhor.",
-    "Zacarias": "Zacarias traz visões de esperança, restauração e a vinda do Messias.",
-    "Malaquias": "Malaquias encerra o Antigo Testamento com chamados à fidelidade e à esperança messiânica.",
-    "Mateus": "Mateus apresenta Jesus como o Messias e destaca o Reino de Deus e o ensino de Cristo.",
-    "Marcos": "Marcos mostra a autoridade de Jesus em ações, milagres e pregação direta.",
-    "Lucas": "Lucas destaca a compaixão, a misericórdia e a graça de Jesus para todos.",
-    "João": "João apresenta Jesus como o Filho de Deus e enfatiza sua divindade, amor e verdade.",
-    "Atos": "Atos descreve a expansão da igreja primitiva e a ação do Espírito Santo.",
-    "Romanos": "Romanos explica a justiça, a graça e a salvação pela fé em Cristo.",
-    "1 Coríntios": "1 Coríntios trata da igreja, da vida em comunidade e do amor em ação.",
-    "2 Coríntios": "2 Coríntios mostra a força de Deus na fraqueza e a graça do ministério.",
-    "Gálatas": "Gálatas destaca a liberdade em Cristo e a justiça pela fé.",
-    "Efésios": "Efésios ensina a riqueza espiritual do crente e a vida em unidade e amor.",
-    "Filipenses": "Filipenses exorta à alegria, humildade e perseverança em Cristo.",
-    "Colossenses": "Colossenses enfatiza a supremacia de Cristo e a vida centrada nEle.",
-    "1 Tessalonicenses": "1 Tessalonicenses chama a igreja à santidade, esperança e perseverança.",
-    "2 Tessalonicenses": "2 Tessalonicenses fala da esperança da vinda de Cristo e da fidelidade da igreja.",
-    "1 Timóteo": "1 Timóteo orienta na liderança, na doutrina e na vida piedosa.",
-    "2 Timóteo": "2 Timóteo encoraja a perseverança na fé mesmo diante da oposição.",
-    "Tito": "Tito ensina a viver em ordem, santidade e boas obras.",
-    "Filemom": "Filemom mostra graça, perdão e relacionamento restaurado em Cristo.",
-    "Hebreus": "Hebreus destaca a superioridade de Cristo e a fé que persevera.",
-    "Tiago": "Tiago ensina fé em ação, humildade, sabedoria e justiça prática.",
-    "1 Pedro": "1 Pedro encoraja a perseverança e a esperança em tempos de tribulação.",
-    "2 Pedro": "2 Pedro chama a igreja a crescer na fé e resistir aos falsos ensinamentos.",
-    "1 João": "1 João fala do amor de Deus, da verdade e da vida em Cristo.",
-    "2 João": "2 João adverte contra falsos ensinos e exorta à verdade e ao amor.",
-    "3 João": "3 João ensina hospitalidade, fidelidade e amor fraternal.",
-    "Judas": "Judas chama a igreja a defender a fé e permanecer firme.",
-    "Apocalipse": "Apocalipse revela a vitória final de Cristo, a soberania de Deus e a esperança da nova criação."
+    livro: (
+        f"{resumo}\n\nCapítulos: {INFORMACAO_LIVROS_BIBLIA[livro]['capitulos']}\nVersículos: {INFORMACAO_LIVROS_BIBLIA[livro]['versiculos']}\n\nVersículo principal: \"{VERSICULOS_BIBLICOS[livro]}\""
+    )
+    for livro, resumo in {
+        "Gênesis": "Gênesis narra a criação, a queda do homem, a promessa de Deus a Abraão e os patriarcas. É o começo da história da salvação.",
+        "Êxodo": "Êxodo relata a saída do povo de Israel do Egito, a liderança de Moisés e a entrega da Lei no Sinai.",
+        "Levítico": "Levítico descreve os rituais, os sacrifícios e a santidade exigida por Deus em seu povo.",
+        "Números": "Números conta a jornada do povo pelo deserto, suas lutas, murmurações e fidelidade de Deus.",
+        "Deuteronômio": "Deuteronômio reúne a repetição da Lei e a chamada para obedecer ao Senhor com coração fiel.",
+        "Josué": "Josué narra a conquista da Terra Prometida e a fidelidade de Deus ao cumprir suas promessas.",
+        "Juízes": "Juízes mostra o ciclo de apostasia, opressão, clamor e restauração em Israel.",
+        "Rute": "Rute apresenta fidelidade, amor e a providência de Deus no meio da provação.",
+        "1 Samuel": "1 Samuel conta a unção de Saul e Davi, além da transição do governo de Israel.",
+        "2 Samuel": "2 Samuel continua a história de Davi e destaca o reinado, os erros e a graça de Deus.",
+        "1 Reis": "1 Reis mostra a divisão do reino e a apostasia de Israel e Judá.",
+        "2 Reis": "2 Reis narra o declínio dos reinos e a soberania de Deus sobre a história.",
+        "1 Crônicas": "1 Crônicas lembra a linhagem, a adoração e o papel de Deus na história de Israel.",
+        "2 Crônicas": "2 Crônicas destaca o templo, a fidelidade de Deus e os resultados da obediência e da desobediência.",
+        "Esdras": "Esdras fala da restauração do povo e da volta à Palavra e ao culto.",
+        "Neemias": "Neemias mostra a reconstrução de Jerusalém e a perseverança em tempos difíceis.",
+        "Ester": "Ester destaca a coragem e a providência de Deus em um momento de crise.",
+        "Jó": "Jó explora a dor, o sofrimento e a soberania de Deus diante das perguntas humanas.",
+        "Salmos": "Salmos reúne oração, louvor, lamentação e esperança em linguagem poética e profunda.",
+        "Provérbios": "Provérbios transmite sabedoria prática para a vida, os relacionamentos e a fé.",
+        "Eclesiastes": "Eclesiastes reflete sobre a vida, o propósito, a vaidade e a busca de sentido.",
+        "Cânticos": "Cânticos é um poema de amor e devoção, celebrando a beleza do relacionamento.",
+        "Isaías": "Isaías anuncia juízo, restauração e a expectativa do Messias e do reino de Deus.",
+        "Jeremias": "Jeremias lamenta a infidelidade do povo e anuncia o novo coração que Deus dará.",
+        "Lamentações": "Lamentações expressa dor, luto e também a misericórdia renovada de Deus.",
+        "Ezequiel": "Ezequiel revela visões de juízo, restauração e a presença de Deus entre o povo.",
+        "Daniel": "Daniel mostra fidelidade em meio à pressão, sonhos e a soberania de Deus sobre os impérios.",
+        "Oséias": "Oséias exibe o amor fiel de Deus mesmo diante da infidelidade do povo.",
+        "Joel": "Joel fala sobre juízo, arrependimento e a promessa do derramamento do Espírito.",
+        "Amós": "Amós denuncia a injustiça e chama o povo a viver verdadeiramente com Deus.",
+        "Obadias": "Obadias anuncia a justiça de Deus sobre as nações e o juízo sobre os orgulhosos.",
+        "Jonas": "Jonas mostra a graça de Deus, o arrependimento e a misericórdia para com todos.",
+        "Miquéias": "Miquéias revela a justiça de Deus e a esperança de restauração para o povo.",
+        "Naum": "Naum fala da soberania de Deus e da derrota dos inimigos do Seu povo.",
+        "Habacuque": "Habacuque aborda a dor, a espera e a confiança na justiça de Deus.",
+        "Sofonias": "Sofonias anuncia juízo, mas também a restauração final do povo de Deus.",
+        "Ageu": "Ageu incentiva a reconstrução espiritual e a prioridade da casa do Senhor.",
+        "Zacarias": "Zacarias traz visões de esperança, restauração e a vinda do Messias.",
+        "Malaquias": "Malaquias encerra o Antigo Testamento com chamados à fidelidade e à esperança messiânica.",
+        "Mateus": "Mateus apresenta Jesus como o Messias e destaca o Reino de Deus e o ensino de Cristo.",
+        "Marcos": "Marcos mostra a autoridade de Jesus em ações, milagres e pregação direta.",
+        "Lucas": "Lucas destaca a compaixão, a misericórdia e a graça de Jesus para todos.",
+        "João": "João apresenta Jesus como o Filho de Deus e enfatiza sua divindade, amor e verdade.",
+        "Atos": "Atos descreve a expansão da igreja primitiva e a ação do Espírito Santo.",
+        "Romanos": "Romanos explica a justiça, a graça e a salvação pela fé em Cristo.",
+        "1 Coríntios": "1 Coríntios trata da igreja, da vida em comunidade e do amor em ação.",
+        "2 Coríntios": "2 Coríntios mostra a força de Deus na fraqueza e a graça do ministério.",
+        "Gálatas": "Gálatas destaca a liberdade em Cristo e a justiça pela fé.",
+        "Efésios": "Efésios ensina a riqueza espiritual do crente e a vida em unidade e amor.",
+        "Filipenses": "Filipenses exorta à alegria, humildade e perseverança em Cristo.",
+        "Colossenses": "Colossenses enfatiza a supremacia de Cristo e a vida centrada nEle.",
+        "1 Tessalonicenses": "1 Tessalonicenses chama a igreja à santidade, esperança e perseverança.",
+        "2 Tessalonicenses": "2 Tessalonicenses fala da esperança da vinda de Cristo e da fidelidade da igreja.",
+        "1 Timóteo": "1 Timóteo orienta na liderança, na doutrina e na vida piedosa.",
+        "2 Timóteo": "2 Timóteo encoraja a perseverança na fé mesmo diante da oposição.",
+        "Tito": "Tito ensina a viver em ordem, santidade e boas obras.",
+        "Filemom": "Filemom mostra graça, perdão e relacionamento restaurado em Cristo.",
+        "Hebreus": "Hebreus destaca a superioridade de Cristo e a fé que persevera.",
+        "Tiago": "Tiago ensina fé em ação, humildade, sabedoria e justiça prática.",
+        "1 Pedro": "1 Pedro encoraja a perseverança e a esperança em tempos de tribulação.",
+        "2 Pedro": "2 Pedro chama a igreja a crescer na fé e resistir aos falsos ensinamentos.",
+        "1 João": "1 João fala do amor de Deus, da verdade e da vida em Cristo.",
+        "2 João": "2 João adverte contra falsos ensinos e exorta à verdade e ao amor.",
+        "3 João": "3 João ensina hospitalidade, fidelidade e amor fraternal.",
+        "Judas": "Judas chama a igreja a defender a fé e permanecer firme.",
+        "Apocalipse": "Apocalipse revela a vitória final de Cristo, a soberania de Deus e a esperança da nova criação."
+    }.items()
 }
 
 LIVRO_SLUGS = {
@@ -171,6 +314,13 @@ LIVRO_SLUGS = {
 }
 
 DEVOCIONAIS = {
+    "365 dias com deus": (
+        "365 Dias com Deus\n\n"
+        "Leitura: Este material foi pensado para te acompanhar ao longo do ano com meditação, oração e prática bíblica. "
+        "Ele ajuda a cultivar uma rotina de fé, esperança e obediência ao Senhor em cada dia.\n\n"
+        "Acesse o PDF: /static/365-dias-com-deus.pdf\n\n"
+        "Leia as reflexões com calma, ore antes de começar e aplique uma lição simples no seu dia."
+    ),
     "o salvador chegou": (
         "O Salvador Chegou\n\n"
         "Leitura: A chegada de Jesus revela que Deus não ficou distante da humanidade. "
@@ -350,6 +500,35 @@ DEVOCIONAIS_TITULOS = {
     for titulo, texto in DEVOCIONAIS.items()
 }
 
+HARPA_CRISTA = {
+    "maranata": (
+        "Harpa Cristã — Maranata\n\n"
+        "Hino muito conhecido na adoração cristã, com tema de esperança, fé e espera do Senhor.\n\n"
+        "Tema: adoração, esperança, volta de Cristo.\n"
+        "Sugestão: use em momentos de oração e louvor coletivo."
+    ),
+    "jesus me ama": (
+        "Harpa Cristã — Jesus me Ama\n\n"
+        "Hino simples e profundo sobre o amor de Cristo e a segurança da graça de Deus.\n\n"
+        "Tema: amor de Deus, certeza, conforto."
+    ),
+    "sonda me senhor": (
+        "Harpa Cristã — Sonda-me, Senhor\n\n"
+        "Hino de oração e entrega, pedindo a Deus que conheça o coração e purifique os caminhos.\n\n"
+        "Tema: oração, purificação, entrega."
+    ),
+    "louvor ao rei": (
+        "Harpa Cristã — Louvor ao Rei\n\n"
+        "Hino de adoração e reconhecimento da soberania de Jesus.\n\n"
+        "Tema: louvor, adoração, reino de Deus."
+    ),
+    "ja esta no coracao": (
+        "Harpa Cristã — Já Está no Coração\n\n"
+        "Hino de alegria cristã e testemunho de fé.\n\n"
+        "Tema: testemunho, alegria, fé."
+    ),
+}
+
 AUTOAJUDA_FE = {
     "caminho da fe": (
         "Caminho da Fé\n\n"
@@ -452,10 +631,13 @@ def listar_biblioteca():
         ("Bíblia Completa", BIBLIA_COMPLETA),
     ):
         for identificador, leitura in livros.items():
+            titulo = identificador if categoria == "Bíblia Completa" else (
+                leitura.split("\n\n", 1)[0] if "\n\n" in leitura else identificador
+            )
             link = "/livro/365-dias-com-deus.pdf" if identificador == "365 dias com deus" else None
             itens.append({
                 "categoria": categoria,
-                "titulo": leitura.split("\n\n", 1)[0] if "\n\n" in leitura else identificador,
+                "titulo": titulo,
                 "leitura": leitura,
                 "link": link,
             })
@@ -473,8 +655,23 @@ def resposta_autoajuda(pergunta):
 def resposta_estudo_biblico(pergunta):
     pergunta_normalizada = normalizar_texto(pergunta)
     for identificador, leitura in ESTUDOS_BIBLICOS.items():
-        if identificador in pergunta_normalizada or "apocalipse" in pergunta_normalizada:
+        if identificador in pergunta_normalizada:
             return leitura
+
+    if "apocalipse" in pergunta_normalizada and any(
+        frase in pergunta_normalizada
+        for frase in (
+            "quero estudar",
+            "estudar o",
+            "estudo do",
+            "estudo biblico",
+            "fale sobre o apocalipse",
+            "o que e o apocalipse",
+            "apocalipse foi",
+            "apocalipse e",
+        )
+    ):
+        return ESTUDOS_BIBLICOS["estudo do apocalipse"]
     return None
 
 EXEMPLOS.extend((livro, LIVRO_SLUGS[livro]) for livro in LIVROS_BIBLIA)

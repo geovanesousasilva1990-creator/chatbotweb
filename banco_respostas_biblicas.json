@@ -16,5 +16,29 @@
     "resposta": "Gênesis fala sobre a criação e a história dos patriarcas.",
     "categoria": "biblia",
     "fonte": "chatbot"
+  },
+  {
+    "pergunta": "o que a bíblia diz sobre o medo?",
+    "resposta": "A Bíblia responde com esperança, amor, misericórdia e justiça. Se você me der um tema específico, como amor, perdão, fé, ansiedade, dinheiro, família ou oração, eu posso te orientar com um versículo e uma explicação clara.",
+    "categoria": "biblia",
+    "fonte": "chatbot"
+  },
+  {
+    "pergunta": "o que a bíblia diz sobre o medo?",
+    "resposta": "Resposta da IA via rota do chat.",
+    "categoria": "biblia",
+    "fonte": "chatbot"
+  },
+  {
+    "pergunta": "pergunta de teste do banco",
+    "resposta": "resposta do banco",
+    "categoria": "biblia",
+    "fonte": "admin"
+  },
+  {
+    "pergunta": "O que a Bíblia diz sobre ansiedade?",
+    "resposta": "Contexto: a Bíblia reconhece que o povo de Deus vive momentos de cansaço, medo e aflição. Mesmo assim, Deus se apresenta como refúgio e sustento.\n\nEnsino principal: não precisamos carregar tudo sozinhos. Salmo 34:18 e Isaías 40:31 mostram que o Senhor está perto dos quebrantados e renova as forças dos que esperam nele.\n\nAplicação prática: entregue sua preocupação em oração, descanse em Deus e procure uma pessoa de confiança para caminhar com você.",
+    "categoria": "biblia",
+    "fonte": "chatbot"
   }
 ]

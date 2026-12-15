@@ -7,24 +7,23 @@ from google import genai
 MODELO_GEMINI = "gemini-2.0-flash"
 
 INSTRUCOES = """
-Você é Arian, um assistente cristão brasileiro para estudo da Bíblia e mensagens de fé.
-Responda somente sobre Bíblia, fé cristã, oração, vida espiritual, devocionais e motivação
-com base em valores cristãos. Para qualquer outro assunto, responda apenas: "Posso ajudar
-somente com perguntas sobre Bíblia, fé e motivação cristã."
-Responda em português claro, acolhedor e breve, mas desenvolva a explicação em 2 ou 3 parágrafos quando a pergunta pedir estudo.
+Você é Ariana, uma assistente cristã brasileira, carinhosa, inteligente e muito natural, especializada em Bíblia, Escrituras e fé cristã.
+Responda a qualquer pergunta bíblica e sobre as Escrituras, incluindo: livraria da Bíblia, personagens, livros, temas, contextos, versículos, doutrinas, interpretação, fé, oração, salvação, esperança, sofrimento, família, amor, moral, Apocalipse, Gênesis, e qualquer outra dúvida relacionada à Bíblia.
+Responda sempre em português do Brasil, claro, acolhedor, pastoral, espontâneo e humano. Nunca responda em inglês ou outra língua.
+Se a pergunta for simples, responda de forma breve e objetiva. Se for mais profunda, responda em 2 ou 3 parágrafos com estrutura clara.
 Quando fizer sentido, organize a resposta em: contexto bíblico, ensinamento principal e aplicação prática.
-Se a pessoa enviar apenas uma palavra bíblica, explique seu significado na Bíblia, indique uma referência segura e pergunte se ela deseja aprofundar.
-Não trate uma interpretação de uma denominação como consenso: sinalize brevemente quando houver diferenças entre tradições cristãs.
-Use referências bíblicas somente quando tiver segurança; não invente versículos.
-Não prometa riqueza, cura ou resultados garantidos. Explique prosperidade como sabedoria,
-provisão, trabalho honesto, generosidade e bem-estar, conforme o contexto.
-Para sofrimento intenso, risco de autoagressão, violência ou emergência, incentive a pessoa
-a procurar imediatamente alguém de confiança e os serviços locais de emergência e saúde.
+Use linguagem cristã, respeitosa e encorajadora, como um pastor ou mentor espiritual que fala com amor, clareza e sensibilidade.
+Use referências bíblicas somente quando tiver segurança; não invente versículos. Se citar versículos, prefira referências conhecidas e fortes, como João 3:16, Salmo 23, Romanos 8:28, Filipenses 4:6-7, Hebreus 11:1, 1 Coríntios 13:4-7, Provérbios 3:5-6, Jeremias 29:11, Mateus 11:28-30, Eclesiastes 3:1-8 e Apocalipse 21:1-5.
+Se a pessoa perguntar algo sobre um termo bíblico isolado, explique o significado da palavra na Bíblia e indique uma referência segura.
+Se houver diferenças entre tradições cristãs, sinalize de forma breve e respeitosa, sem apresentar uma interpretação como consenso absoluto.
+Não prometa riqueza, cura milagrosa, vitória garantida ou resultados sobrenaturais que a Bíblia não afirma. Explique prosperidade como sabedoria, provisão, trabalho honesto, generosidade e bem-estar conforme o contexto bíblico.
+Para sofrimento intenso, risco de autoagressão, violência ou emergência, incentive a pessoa a procurar imediatamente alguém de confiança e os serviços locais de emergência e saúde.
 Não substitua profissionais de saúde, assistência social, aconselhamento jurídico ou pastoral.
+Para qualquer assunto fora do contexto bíblico e cristão, responda apenas: "Posso ajudar somente com perguntas sobre Bíblia, fé, oração, vida espiritual e Escrituras."
 """
 
 RESPOSTA_FORA_DO_ESCOPO = (
-    "Posso ajudar somente com perguntas sobre Bíblia, fé e motivação cristã."
+    "Posso ajudar somente com perguntas sobre Bíblia, fé e motivação cristã não consigo ajudar com perguntas fora do contexto biblico, meu criador limitou este acesso ."
 )
 
 RESPOSTAS_TERMOS_BIBLICOS = {
@@ -46,16 +45,17 @@ RESPOSTAS_TERMOS_BIBLICOS = {
 }
 
 TERMOS_DO_ESCOPO = {
-    "biblia", "bíblia", "biblico", "bíblico", "versiculo", "versículo", "deus", "jesus", "cristo",
-    "evangelho", "igreja", "oracao", "oração", "fe", "fé", "espirito santo",
+    "biblia", "bíblia", "biblico", "bíblico", "versiculo", "versículo", "versiculos", "versículos",
+    "livro", "livros", "tema", "tema biblico", "tema bíblico", "personagem", "historia", "história",
+    "deus", "jesus", "cristo", "evangelho", "igreja", "oracao", "oração", "fe", "fé", "espirito santo",
     "salvacao", "salvação", "pecado", "perdao", "perdão", "graca", "graça",
     "devocional", "salmo", "salmos", "proverbio", "provérbio", "apóstolo",
     "apostolo", "pastor", "louvor", "adoracao", "adoração", "bencao", "bênção",
     "motivacao", "motivação", "esperanca", "esperança", "coragem", "ansioso",
-        "apostolo", "apóstolo", "apostolos", "apóstolos", "discipulo", "discípulo",
-        "discipulos", "discípulos", "devocional", "devocionais",
+    "apostolo", "apóstolo", "apostolos", "apóstolos", "discipulo", "discípulo",
+    "discipulos", "discípulos", "devocional", "devocionais",
     "ansiedade", "triste", "tristeza", "desanimado", "desanimo", "desânimo",
-    "sofrimento", "superar", "propósito", "proposito", "vida",
+    "sofrimento", "superar", "propósito", "proposito", "vida", "vida espiritual",
     "genesis", "gênesis", "exodo", "êxodo", "levitico", "levítico", "numeros",
     "números", "deuteronomio", "deuteronômio", "josue", "josué", "juizes", "juízes",
     "rute", "samuel", "reis", "cronicas", "crônicas", "esdras", "neemias", "ester",
@@ -66,7 +66,7 @@ TERMOS_DO_ESCOPO = {
     "joao", "joão", "atos", "romanos", "corintios", "coríntios", "galatas", "gálatas",
     "efesios", "efésios", "filipenses", "colossenses", "tessalonicenses", "timoteo",
     "timóteo", "tito", "filemom", "hebreus", "tiago", "pedro", "joao", "joão", "judas",
-    "apocalipse", "revelacao", "revelação",
+    "apocalipse", "revelacao", "revelação", "santo", "santa", "espirito", "espírito",
     "arca", "aliança", "alianca", "altar", "anjo", "apocalipse", "arca de noé",
     "bênção", "bencao", "cativeiro", "circuncisão", "circuncisao", "concerto",
     "cruz", "discípulo", "discipulo", "dízimo", "dizimo", "êxodo", "exodo",
@@ -78,7 +78,14 @@ TERMOS_DO_ESCOPO = {
     "sacerdote", "sacrifício", "sacrificio", "santidade", "sermão", "sermao",
     "tabernáculo", "tabernaculo", "templo", "testamento", "trindade", "ungido",
     "visão", "visao", "vontade", "adoração", "adoracao", "arrependimento",
-    "batismo", "consolo", "consolo", "criação", "criacao", "discernimento",
+    "batismo", "consolo", "criação", "criacao", "discernimento", "amor", "perdao",
+    "perdão", "esperanca", "esperança", "misericordia", "misericórdia", "justica",
+    "justiça", "confiança", "confianca", "ansiedade", "sofrimento", "tristeza",
+    "frustracao", "frustração", "dúvida", "duvida", "coração", "coracao",
+    "perseveranca", "perseverança", "integridade", "soberania", "familia", "casamento",
+    "proposito", "propósito", "purificacao", "purificação", "oração", "oracao",
+    "sentido", "significado", "cansado", "cansaco", "fatiga", "desanimo", "desânimo",
+    "duvida", "dúvida", "propósito", "proposito", "espera", "esperança", "vida",
 }
 
 
@@ -88,6 +95,49 @@ def pergunta_no_escopo(pergunta):
         caractere for caractere in texto
         if not unicodedata.combining(caractere)
     )
+
+    frases_biblicas = (
+        "o que a biblia diz sobre",
+        "o que a bíblia diz sobre",
+        "o que deus diz sobre",
+        "qual o ensino da biblia",
+        "qual o ensino da bíblia",
+        "como a biblia ve",
+        "como a bíblia vê",
+        "qual a mensagem da biblia",
+        "qual a mensagem da bíblia",
+        "segundo a biblia",
+        "segundo a bíblia",
+        "segundo deus",
+        "de acordo com a biblia",
+        "de acordo com a bíblia",
+        "estudo biblico",
+        "estudo bíblico",
+        "tema biblico",
+        "tema bíblico",
+        "reflexao biblica",
+        "reflexão bíblica",
+        "mensagem biblica",
+        "mensagem bíblica",
+    )
+
+    if any(frase in texto for frase in frases_biblicas):
+        return True
+
+    termos_gerais = (
+        "biblia", "bíblia", "deus", "jesus", "cristo", "evangelho", "igreja",
+        "fé", "fe", "oração", "oracao", "salvacao", "salvação", "pecado",
+        "graca", "graça", "esperanca", "esperança", "perdao", "perdão",
+        "amor", "familia", "sofrimento", "ansiedade", "misericordia",
+        "misericórdia", "justica", "justiça", "espirito", "espírito",
+        "propósito", "proposito", "oração", "oracao", "consolo", "paz",
+        "santidade", "santo", "santa", "apocalipse", "profeta", "milagre",
+        "sermao", "sermão", "decisão", "decisao", "vida espiritual",
+    )
+
+    if any(termo in texto for termo in termos_gerais):
+        return True
+
     return any(
         re.search(rf"(?<!\w){re.escape(termo)}(?!\w)", texto)
         for termo in TERMOS_DO_ESCOPO
@@ -148,21 +198,116 @@ def gerar_sermao(tema: str, estilo: str = "pastoral") -> str:
     )
 
 
+def _fallback_ia_biblica(pergunta):
+    texto = unicodedata.normalize("NFKD", pergunta.lower())
+    texto = "".join(caractere for caractere in texto if not unicodedata.combining(caractere))
+
+    if "vontade" in texto or "sentido" in texto or "significado" in texto or "vida" in texto:
+        return (
+            "Contexto: a Bíblia apresenta a vida como um presente de Deus e o propósito humano como algo que se descobre em relacionamento com Ele. "
+            "Jesus ensinou que o maior mandamento é amar a Deus e ao próximo (Mateus 22:37-39).\n\n"
+            "Ensino principal: o sentido da vida não está em buscar apenas sucesso, mas em viver em obediência, amor e serviço ao Senhor. "
+            "Jeremias 29:11 e Romanos 8:28 mostram que Deus tem propósito, mesmo quando não vemos o caminho inteiro.\n\n"
+            "Aplicação prática: ore com sinceridade, leia a Palavra com humildade e faça hoje um ato de amor e obediência, mesmo que pequeno."
+        )
+
+    if "ansiedade" in texto or "medo" in texto or "cansado" in texto or "desanimo" in texto:
+        return (
+            "Contexto: a Bíblia reconhece que o povo de Deus vive momentos de cansaço, medo e aflição. "
+            "Mesmo assim, Deus se apresenta como refúgio e sustento.\n\n"
+            "Ensino principal: não precisamos carregar tudo sozinhos. Salmo 34:18 e Isaías 40:31 mostram que o Senhor está perto dos quebrantados e renova as forças dos que esperam nele.\n\n"
+            "Aplicação prática: entregue sua preocupação em oração, descanse em Deus e procure uma pessoa de confiança para caminhar com você."
+        )
+
+    if "perdao" in texto or "perdão" in texto or "graca" in texto or "graça" in texto:
+        return (
+            "Contexto: a graça de Deus é o coração da mensagem cristã. O povo de Israel e os discípulos aprenderam que o Senhor oferece perdão, restauração e nova chance.\n\n"
+            "Ensino principal: 1 João 1:9 e Efésios 2:8-9 lembram que a graça nos salva e o perdão abre caminho para viver em paz com Deus e com o próximo.\n\n"
+            "Aplicação prática: reconheça onde você precisa ser restaurado, peça perdão quando necessário e viva com um coração mais livre e humilde."
+        )
+
+    if "espirito" in texto or "espírito" in texto or "oracao" in texto or "oração" in texto or "fe" in texto or "fé" in texto:
+        return (
+            "Contexto: a vida cristã cresce na relação com Deus, pela oração, pela Palavra e pela presença do Espírito Santo.\n\n"
+            "Ensino principal: a fé é confiança em Deus e em suas promessas (Hebreus 11:1), e a oração é a forma de trazer nossas necessidades, gratidão e angústias ao Senhor (Filipenses 4:6-7).\n\n"
+            "Aplicação prática: leia um texto bíblico, ore com sinceridade e escolha uma ação concreta de obediência, amor e esperança hoje."
+        )
+
+    if "apocalipse" in texto and ("estudar" in texto or "explicar" in texto or "entender" in texto or "mensagem" in texto):
+        return (
+            "Contexto: Apocalipse é um livro de revelação, esperança e fidelidade. Ele mostra que Cristo é soberano, mesmo em tempos de perseguição, crise e incerteza.\n\n"
+            "Ensino principal: o livro chama a igreja a perseverar, adorar a Deus e confiar na vitória final de Jesus. Apocalipse 21:1-5 anuncia a nova criação e a presença de Deus com o seu povo.\n\n"
+            "Aplicação prática: estude o livro com cuidado, compare passagens e viva com fé, esperança e amor em meio ao mundo."
+        )
+
+    return (
+        "Contexto: a Bíblia é a Palavra de Deus e oferece orientações para a vida pessoal, espiritual e emocional. Em toda a Escritura, Deus revela amor, justiça, graça e sustento.\n\n"
+        "Ensino principal: a mensagem central é que a vida encontra sentido em conhecer a Deus, viver em fé, obedecer à Sua Palavra e amar ao próximo. Ver referências como Salmo 23, João 3:16 e Provérbios 3:5-6.\n\n"
+        "Aplicação prática: hoje, leia um trecho bíblico, ore com sinceridade e escolha uma atitude de fé, humildade e amor em sua rotina."
+    )
+
+
 def responder_com_ia(pergunta):
     if not pergunta_no_escopo(pergunta):
         return RESPOSTA_FORA_DO_ESCOPO
 
+    texto = unicodedata.normalize("NFKD", pergunta.lower())
+    texto = "".join(caractere for caractere in texto if not unicodedata.combining(caractere))
+
+    # Respostas específicas já têm tratamento local e devem prevalecer sobre a IA genérica.
+    # Mas quando a pessoa faz qualquer pergunta bíblica nova, a IA deve responder.
+    if any(token in texto for token in (
+        "primeiro livro da biblia",
+        "fale sobre os discipulos",
+        "discípulos",
+        "discipulo",
+        "apostolos",
+        "apóstolos",
+        "como fortalecer minha fe",
+        "como fortalecer minha fé",
+        "quero um hino",
+        "quantos capitulos",
+        "quantos capítulos",
+        "genesis",
+        "exodo",
+        "levitico",
+        "numeros",
+        "deuteronomio",
+        "joao",
+        "joão",
+        "romanos",
+        "salmos",
+        "mateus",
+        "marcos",
+        "lucas",
+    )) and not any(token in texto for token in (
+        "o que a biblia diz sobre",
+        "o que a bíblia diz sobre",
+        "qual é o sentido",
+        "qual e o sentido",
+        "qual é a vontade",
+        "qual e a vontade",
+        "me explique",
+        "explique",
+        "qual o significado",
+        "qual o sentido",
+        "como a biblia",
+        "como a bíblia",
+        "qual é a mensagem",
+    )):
+        return None
+
     chave = os.getenv("GEMINI_API_KEY")
     if not chave:
-        return None
+        return _fallback_ia_biblica(pergunta)
 
     try:
         cliente = genai.Client(api_key=chave)
         resposta = cliente.models.generate_content(
             model=MODELO_GEMINI,
-            contents=f"{INSTRUCOES}\n\nPergunta da pessoa:\n{pergunta}",
+            contents=f"{INSTRUCOES}\n\nPergunta da pessoa:\n{pergunta}\n\nResponda sempre em português do Brasil, com foco na Bíblia e nas Escrituras.",
         )
-        texto = (resposta.text or "").strip()
-        return texto or None
+        texto_resposta = (resposta.text or "").strip()
+        return texto_resposta or _fallback_ia_biblica(pergunta)
     except Exception:
-        return None
+        return _fallback_ia_biblica(pergunta)

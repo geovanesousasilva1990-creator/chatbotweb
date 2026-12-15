@@ -1,3 +1,4 @@
+import os
 import unicodedata
 
 from flask import Flask, render_template, request, jsonify, send_from_directory
@@ -76,6 +77,9 @@ def chat():
     if not mensagem:
         return jsonify({"erro": "Digite uma pergunta para continuar."}), 400
 
+    # Tentar responder primeiro via IA para qualquer pergunta bíblica
+    resposta_ia = responder_com_ia(mensagem)
+
     # Tentar responder primeiro no servidor com os livros da Bíblia
     resposta_livro = _resposta_livro_biblia(mensagem)
     estudo_apocalipse = resposta_estudo_biblico(mensagem)
@@ -85,7 +89,9 @@ def chat():
 
     resposta_local = responder(mensagem)
 
-    if estudo_apocalipse:
+    if resposta_ia:
+        resposta = resposta_ia
+    elif estudo_apocalipse:
         resposta = estudo_apocalipse
     elif resposta_livro:
         resposta = resposta_livro
@@ -94,7 +100,7 @@ def chat():
     elif resposta_local != RESPOSTA_PADRAO:
         resposta = resposta_local
     else:
-        resposta = responder_com_ia(mensagem) or resposta_local
+        resposta = resposta_local
 
     registrar_resposta(mensagem, resposta, categoria="biblia", fonte="chatbot")
     return jsonify({"resposta": resposta})
@@ -111,4 +117,5 @@ def feedback():
     return jsonify({"ok": aprendeu})
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    porta = int(os.environ.get("PORT", "5000"))
+    app.run(host="0.0.0.0", port=porta, debug=False)
